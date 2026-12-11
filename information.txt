@@ -55,3 +55,21 @@ The following 2 lines of Code will be the same for every edit method you create 
 self.saveImage() -> always want to save the image
 image_path = os.path.join(work_directory, self.save_folder, self.file) -> always create a new image_path from our new image
 self.showImage(image_path) -> Allows us to display the new image on our screen
+
+-------------------------------------------------------------------------------------------------------------------------------------------
+
+Basics of Lambda ->  Creating Anonymous Functions in Python
+An anonymous function is a special kind of function that does not have a name. It is a bit like a secret helper that can perform a specific task
+for you without needing a name.
+
+Normally, we give functions a name so we can use them later, But an anonymous functions we dont
+We create it right where we need it and use it immediatley.
+
+Using Lambda in Photo Editor App:
+Create a Lambda (anonymous) function for each filter in out QComboBox(B/W, Blur, Color,Contrast)
+
+dictionary[key] = value
+dictionary key unlcoks a value
+
+accessed desktop using the os module
+used multiple modules from PyQt and a few classes from PIL
