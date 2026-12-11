@@ -1,0 +1,57 @@
+PyQt
+Pillow modules
+
+Goals for this app:
+- Select an image from the list 
+- Apply filters
+- Edit our photos and
+- Save the edited version
+
+Design:
+master_row
+two columns: QvBoxLayout, QHBoxLayout
+
+---------------------------------------------
+Working with Multiple Modules in One App
+PyQt and PIL(pillow)
+
+PIL is similar tp PyQt in the aspect that PIL has many modules within the main module itself. 
+We can only import what we need.
+
+image -> A Class which holds properties/methods for working with pictures as a file
+ImageFilter -> A group of constant variables for applying filters and rotation to images
+Image Enhance -> Classes that can be used for image enhancement, such as Saturation, Contrast, Vibrance.
+
+
+PIL Library
+Some of the code used 
+
+                Code Structure                     |           What it Does               
+---------------------------------------------------|---------------------------------------------------------------------
+from PIL import Image, ImageFilter, ImageEnhance   |Structure to import the Classes used in the app
+black_white = pic.convert("L")                     |Converts an image called pic into a black and white picture
+sharp = pic.filter(ImageFiter.SHARPEN)             |Sharpens an image called pic and stores it in a variable called sharp
+saturation = ImageEnhance.Color(pic).enhance(1.2)  |Adds saturation to an image called pic by 1.2x
+mirror = pic.transpose(Image.Flip_LEFT_RIGHT)      |Mirrors an image called pic
+edited_picture.save("edit.jpg)                     |The save method allows us to save newly edited photo
+
+---------------------------------------------------------------------------------------------------------------------------------------
+
+Creating a File Path to an Image
+
+- We need to create a Function to filter through a list of files and a list of extensions.
+For every File, if the File has one of the correct extensions we want to add it to a new list.
+
+Hint -> if filename.endswith(extension):
+            results_list.append(filename)
+
+Create a Function that gets the current working directory (work_directory = QFileDialog.getExistingDirectory()).
+This function needs to call the filter function we made and add the filenames to our QListWidget on our App screen.
+Hint -> filenames = filter(os.listdir(work_directory), extensions)
+
+Example Path: /Users/Anna/Desktop/folder_one/main.py
+
+The following 2 lines of Code will be the same for every edit method you create in this App:
+self.saveImage() -> always want to save the image
+image_path = os.path.join(work_directory, self.save_folder, self.file) -> always create a new image_path from our new image
+self.showImage(image_path) -> Allows us to display the new image on our screen
