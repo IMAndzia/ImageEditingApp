@@ -1,7 +1,3 @@
-# ImageEditingApp
-A desktop image editing application built with **Python** and **PyQt5** for the graphical user interface, paired with **Pillow (`PIL`)** for image loading, manipulation, and saving.
-
-
 ## About PhotoQt
 
 **PhotoQt** is a desktop image editing application built in **Python** using **PyQt5** for the graphical user interface and **Pillow (PIL)** for image loading, enhancement, filtering, and saving.
@@ -29,3 +25,5 @@ The interface is organized using nested layouts (`QHBoxLayout` and `QVBoxLayout`
 - **Directory & File Filtering:** Scans a chosen folder via `QFileDialog.getExistingDirectory()`, filters matching image extensions, and populates the `QListWidget`.
 - **Consistent Edit & Preview Pipeline:** After applying an edit to an image, the app saves the result (`save_image`), builds the output path with `os.path.join` (into the `edits/` folder), and refreshes the displayed image (`show_image`).
 - **Lambda Functions & Dictionaries:** Uses anonymous (`lambda`) functions paired with dictionary lookups to map filter/dropdown options cleanly to editing actions.
+
+
